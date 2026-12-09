@@ -1,4 +1,4 @@
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
@@ -12,6 +12,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { Meta, Title } from '@angular/platform-browser';
 
 import { Product } from '../../interfaces/product';
+import { CartService } from '../../services/cart.service';
 import { AppShellNoRenderDirective } from '../../directives/app-shell-no-render.directive';
 import { AppShellRenderDirective } from '../../directives/app-shell-render.directive';
 

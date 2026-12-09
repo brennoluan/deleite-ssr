@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment.development';
 import { from, Observable, BehaviorSubject } from 'rxjs';
 import { Product } from '../interfaces/product';
+import { CartItem } from '../interfaces/cart-item';
 
 export const supabase = createClient(
   environment.supabaseUrl, 
@@ -52,7 +53,7 @@ export class ProductService {
     return this.cartItemsSubject.getValue();
   }
 
-  addToCart(procuct: Product) {
+  addToCart(product: Product) {
     const currentItems = this.getCurrentItems();
     const itemIndex = currentItems.findIndex((item) => item.product.id === product.id)
   
