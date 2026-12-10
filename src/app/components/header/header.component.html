@@ -1,12 +1,17 @@
 <mat-toolbar>
-  <img src="assets/images/logo.png" class="logo">
+  <a [routerLink]="['/']">
+    <img src="assets/images/logo.png" class="logo" />
+  </a>
   <div class="toolbar-buttons">
+    <a [routerLink]="['/about']">Sobre</a>
     <button mat-icon-button aria-label="Search">
       <mat-icon>search</mat-icon>
     </button>
-    <button mat-icon-button aria-label="Cart">
+    <button [routerLink]="['/checkout']" mat-icon-button aria-label="Cart">
       <mat-icon>shopping_cart</mat-icon>
+      @if (totalQuantity > 0) {
+        <div class="cart-badge">{{ totalQuantity }}</div>
+      }
     </button>
   </div>
 </mat-toolbar>
-
