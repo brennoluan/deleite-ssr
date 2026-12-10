@@ -23,6 +23,16 @@
 - **Hidratação (Hydration)**: Técnica que sincroniza o conteúdo renderizado no servidor com o JavaScript no lado do cliente, melhorando a interatividade.
 - **Persistência de dados**: Uso do banco de dados do Supabase para armazenar produtos e itens do carrinho de maneira segura e eficiente.
 
+## Curso
+
+Este projeto foi desenvolvido durante o curso [Angular e Supabase: refinando a aplicação com SSR](https://cursos.alura.com.br/app/course/angular-supabase-refinando-aplicacao-ssr) na Alura, abordando:
+
+- Implementação de SSR em aplicações Angular com hydration e incremental hydration
+- Integração com back-end Supabase para persistência de dados em tempo real
+- Gestão de estado com RxJS entre frontend e backend
+- Renderização híbrida combinando SSR e SSG conforme a necessidade de cada rota
+- Otimização, configuração e deploy de aplicações SSR para produção
+
 ## Link do Figma
 
 Você pode [acessar o Figma do projeto aqui](https://www.figma.com/community/file/1426683199017059395).
