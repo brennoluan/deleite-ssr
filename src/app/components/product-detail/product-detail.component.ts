@@ -15,27 +15,29 @@ import { Product } from '../../interfaces/product';
 import { CartService } from '../../services/cart.service';
 import { AppShellNoRenderDirective } from '../../directives/app-shell-no-render.directive';
 import { AppShellRenderDirective } from '../../directives/app-shell-render.directive';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-    selector: 'app-product-detail',
-    imports: [
-        AppShellNoRenderDirective,
-        AppShellRenderDirective,
-        CommonModule,
-        MatCardModule,
-        MatFormFieldModule,
-        MatSelectModule,
-        MatInputModule,
-        MatCheckboxModule,
-        MatButtonModule,
-        MatIcon,
-        MatProgressSpinner,
-        RouterLink
-    ],
-    templateUrl: './product-detail.component.html',
-    styleUrl: './product-detail.component.css'
+  selector: 'app-product-detail',
+  imports: [
+    AppShellNoRenderDirective,
+    AppShellRenderDirective,
+    CommonModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatInputModule,
+    MatCheckboxModule,
+    MatButtonModule,
+    MatIcon,
+    MatProgressSpinner,
+    RouterLink,
+    FormsModule,
+  ],
+  templateUrl: './product-detail.component.html',
+  styleUrl: './product-detail.component.css',
 })
-export class ProductDetailComponent implements OnInit{
+export class ProductDetailComponent implements OnInit {
   quantities: number[] = [1, 2, 3, 4, 5];
   product!: Product;
   selectedQuantity: number = 1;
@@ -45,13 +47,13 @@ export class ProductDetailComponent implements OnInit{
     private title: Title,
     private meta: Meta,
     private cartService: CartService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
     this.product = this.route.snapshot.data['product'];
-    if(this.product) {
-      this.setPageMeta(this.product)
+    if (this.product) {
+      this.setPageMeta(this.product);
     }
   }
 
@@ -62,12 +64,12 @@ export class ProductDetailComponent implements OnInit{
       { property: 'og:title', content: product.title },
       { property: 'og:description', content: product.ingredients },
       { property: 'og:image', content: product.imageDetails },
-      { name: 'twitter:card', content: 'summary_large_image' }
-    ])
+      { name: 'twitter:card', content: 'summary_large_image' },
+    ]);
   }
 
   addToCart(product: Product, quantity: number) {
-    this.cartService.addToCart(product, quantity)
-    this.router.navigate(['/checkout'])
+    this.cartService.addToCart(product, quantity);
+    this.router.navigate(['/checkout']);
   }
 }
